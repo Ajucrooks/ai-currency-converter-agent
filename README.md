@@ -41,11 +41,32 @@ Users can enter conversion requests in natural language, and the AI agent extrac
 
 ## Project Setup
 
+## Running the Application Locally
+
+Follow these steps to run the AI-Powered Currency Converter on your computer.
+
+### Prerequisites
+
+Install the following software before starting:
+
+- [Python 3.10 or later](https://www.python.org/downloads/)
+- [Git](https://git-scm.com/downloads)
+- [Ollama](https://ollama.com/download)
+
+You will also need an internet connection.
+
 ### 1. Clone the repository
+
+Open your terminal and run:
 
 ```bash
 git clone https://github.com/Ajucrooks/ai-currency-converter-agent.git
-cd currency-converter-agent
+```
+
+Navigate into the project directory:
+
+```bash
+cd ai-currency-converter-agent
 ```
 
 ### 2. Create a virtual environment
@@ -54,33 +75,49 @@ cd currency-converter-agent
 python -m venv venv
 ```
 
-### 3. Activate the environment
+Activate the environment.
 
-Windows Command Prompt:
+**Windows (Command Prompt):**
 
 ```cmd
 venv\Scripts\activate.bat
 ```
 
-### 4. Install dependencies
+**Windows (PowerShell):**
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux:**
+
+```bash
+source venv/bin/activate
+```
+
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Install Ollama and download the model
+### 4. Configure environment variables
 
-Install Ollama, then execute:
+Create your local `.env` file from the example:
 
-```bash
-ollama pull llama3.2:3b
+**Windows:**
+
+```cmd
+copy .env.example .env
 ```
 
-Make sure Ollama is running locally.
+**macOS / Linux:**
 
-### 6. Configure environment variables
+```bash
+cp .env.example .env
+```
 
-Create a `.env` file in the project root:
+The default configuration is:
 
 ```env
 OLLAMA_URL=http://localhost:11434
@@ -88,20 +125,43 @@ OLLAMA_MODEL=llama3.2:3b
 EXCHANGE_API_URL=https://api.frankfurter.dev/v1
 ```
 
-### 7. Run the application
+### 5. Download the Ollama model
+
+Make sure Ollama is installed and running.
+
+Download the model:
+
+```bash
+ollama pull llama3.2:3b
+```
+
+### 6. Start the application
+
+Run:
 
 ```bash
 python run.py
 ```
 
-The application will start and automatically open in your default browser.
+The application starts its local FastAPI server and automatically opens your default browser.
 
-## Future Enhancements
+If the browser does not open automatically, visit:
 
-- Conversion history
-- Improved input validation
-- Unit and integration tests
-- Deployment to a cloud platform
+http://127.0.0.1:8000/
+
+### Stopping the application
+
+Return to the terminal and press `Ctrl + C`.
+
+### Troubleshooting
+
+- **Cannot connect to Ollama:** Make sure Ollama is installed and running.
+- **Model not found:** Run `ollama pull llama3.2:3b`.
+- **Port already in use:** Make sure another application is not using port 8000.
+- **Missing Python packages:** Activate your virtual environment and run `pip install -r requirements.txt` again.
+
+**Note:** The application runs locally on your computer. It is not automatically deployed as a public website. Each developer needs their own Python environment and Ollama installation.
+
 
 ## Disclaimer
 
