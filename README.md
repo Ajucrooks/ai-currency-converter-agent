@@ -44,7 +44,7 @@ Users can enter conversion requests in natural language, and the AI agent extrac
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Ajucrooks/ai-currency-converter-agent.git
 cd currency-converter-agent
 ```
 
