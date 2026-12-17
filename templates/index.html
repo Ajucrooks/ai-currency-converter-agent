@@ -9,7 +9,6 @@
     <title>Currency Converter AI</title>
 
     <style>
-
         * {
             box-sizing: border-box;
         }
@@ -18,7 +17,7 @@
             font-family: Arial, sans-serif;
             background: #f3f4f6;
             margin: 0;
-            padding: 0;
+            padding: 30px 0;
 
             display: flex;
             justify-content: center;
@@ -29,12 +28,10 @@
 
         .container {
             background: white;
-            width: 90%;
-            max-width: 500px;
-
+            width: 92%;
+            max-width: 800px;
             padding: 35px;
             border-radius: 15px;
-
             box-shadow: 0 5px 20px rgba(0,0,0,0.08);
         }
 
@@ -60,10 +57,8 @@
         input {
             width: 100%;
             padding: 14px;
-
             border: 1px solid #d1d5db;
             border-radius: 8px;
-
             font-size: 16px;
             margin-bottom: 20px;
         }
@@ -71,16 +66,12 @@
         button {
             width: 100%;
             padding: 14px;
-
             background: #2563eb;
             color: white;
-
             border: none;
             border-radius: 8px;
-
             font-size: 16px;
             font-weight: bold;
-
             cursor: pointer;
         }
 
@@ -89,9 +80,8 @@
         }
 
         .result {
-            margin-top: 25px;
-            padding: 20px;
-
+            margin-top: 30px;
+            padding: 22px;
             background: #ecfdf5;
             border-radius: 10px;
         }
@@ -101,30 +91,94 @@
             text-align: center;
         }
 
-        .result p {
-            color: #374151;
+        .section-title {
+            color: #1f2937;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 13px;
             text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+            white-space: nowrap;
+        }
+
+        th {
+            background: #e5e7eb;
+            color: #374151;
+            font-size: 14px;
+        }
+
+        td {
+            color: #374151;
+            font-size: 14px;
+        }
+
+        .summary {
+            margin-top: 25px;
+            padding: 20px;
+            background: #eff6ff;
+            border-radius: 10px;
+        }
+
+        .summary h3 {
+            color: #1d4ed8;
+            margin-top: 0;
+        }
+
+        .summary-content {
+            color: #374151;
+            line-height: 1.7;
+            white-space: pre-line;
+        }
+
+        .tool-errors {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff7ed;
+            color: #c2410c;
+            border-radius: 8px;
         }
 
         .error {
             margin-top: 20px;
             padding: 15px;
-
             background: #fee2e2;
             color: #b91c1c;
-
             border-radius: 8px;
             text-align: center;
         }
 
         .footer {
-            margin-top: 25px;
+            margin-top: 30px;
             text-align: center;
-
             font-size: 12px;
             color: #9ca3af;
         }
 
+        @media (max-width: 600px) {
+            .container {
+                padding: 22px;
+            }
+
+            th, td {
+                padding: 10px;
+                font-size: 12px;
+            }
+        }
     </style>
 
 </head>
@@ -139,7 +193,6 @@
             AI-powered currency conversion
         </p>
 
-
         <form method="POST" action="/">
 
             <label for="user_input">
@@ -150,7 +203,7 @@
                 type="text"
                 id="user_input"
                 name="user_input"
-                placeholder="Example: Convert 100 USD to INR"
+                placeholder="Example: Convert 100 USD to INR and EUR"
                 value="{{ user_input or '' }}"
                 required
             >
@@ -161,40 +214,82 @@
 
         </form>
 
-
         {% if result %}
 
         <div class="result">
 
-            <h2>
-                {{ result.converted_amount }}
-                {{ result.to_currency }}
-            </h2>
+            <h2>Conversion Results</h2>
+
+            {% if result.conversions %}
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Source Amount</th>
+                            <th>Source Currency</th>
+                            <th>Converted Amount</th>
+                            <th>Target Currency</th>
+                            <th>Exchange Rate</th>
+                            <th>Rate Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for conversion in result.conversions %}
+
+                        <tr>
+                            <td>{{ conversion.amount }}</td>
+                            <td>{{ conversion.from_currency }}</td>
+                            <td>{{ conversion.converted_amount }}</td>
+                            <td>{{ conversion.to_currency }}</td>
+                            <td>{{ conversion.rate }}</td>
+                            <td>{{ conversion.rate_date }}</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+            {% endif %}
+
+            {% if result.tool_errors %}
+
+            <div class="tool-errors">
+
+                <h3>Conversion Errors</h3>
+
+                <ul>
+                    {% for error in result.tool_errors %}
+                    <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+
+            </div>
+
+            {% endif %}
+
+            <div class="summary">
+
+                <h3>Agent Summary</h3>
+
+                <div class="summary-content">{{ result.summary }}</div>
+
+            </div>
 
             <p>
-                {{ result.amount }}
-                {{ result.from_currency }}
-                =
-                {{ result.converted_amount }}
-                {{ result.to_currency }}
-            </p>
-
-            <p>
-                Exchange Rate:
-                1 {{ result.from_currency }}
-                =
-                {{ result.rate }}
-                {{ result.to_currency }}
-            </p>
-
-            <p>
-                Rate Date: {{ result.rate_date }}
+                <strong>Agent iterations:</strong>
+                {{ result.iterations }}
             </p>
 
         </div>
 
         {% endif %}
-
 
         {% if error %}
 
@@ -203,7 +298,6 @@
         </div>
 
         {% endif %}
-
 
         <div class="footer">
             Powered by Python, FastAPI and Llama 3.2
